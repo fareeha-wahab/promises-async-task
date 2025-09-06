@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Promises and Async</title>
+</head>
+<body>
+  <h1>Check Console for Results</h1>
+
+  <script>
+    // ==============================
+    // Promise Chain Example
+    // ==============================
+    function stepOne() {
+      return new Promise(resolve => {
+        setTimeout(() => resolve("Step 1 done"), 1000);
+      });
+    }
+    function stepTwo() {
+      return new Promise(resolve => {
+        setTimeout(() => resolve("Step 2 done"), 1000);
+      });
+    }
+    function stepThree() {
+      return new Promise(resolve => {
+        setTimeout(() => resolve("Step 3 done"), 1000);
+      });
+    }
+
+    console.log("=== Promise Chain Start ===");
+    stepOne()
+      .then(result => {
+        console.log(result);
+        return stepTwo();
+      })
+      .then(result => {
+        console.log(result);
+        return stepThree();
+      })
+      .then(result => {
+        console.log(result);
+        console.log("=== Promise Chain End ===");
+      });
+
+    // ==============================
+    // Async / Await Example
+    // ==============================
+    async function runSteps() {
+      console.log("=== Async/Await Start ===");
+      const one = await stepOne();
+      console.log(one);
+      const two = await stepTwo();
+      console.log(two);
+      const three = await stepThree();
+      console.log(three);
+      console.log("=== Async/Await End ===");
+    }
+
+    runSteps();
+  </script>
+</body>
+</html>
